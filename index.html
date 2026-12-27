@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tap Counter</title>
+
+  <!-- CSS：色や配置を決める -->
+  <style>
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      background: #f8f5ec;
+      color: #19263e;
+      font-family: system-ui, sans-serif;
+      text-align: center;
+    }
+    h1 { font-size: 21px; letter-spacing: -0.04em; }
+    output {
+      display: block;
+      font: bold clamp(64px, 24vw, 144px) Arial, sans-serif;
+      margin: 16px 0 32px;
+      overflow-wrap: anywhere;
+      max-width: 94vw;
+    }
+    button {
+      font: bold 18px system-ui;
+      color: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+      border: none;
+      background: transparent;
+      padding: 14px;
+    }
+    #add {
+      display: block;
+      margin: 0 auto 22px;
+      width: min(260px, 80vw);
+      padding: 22px;
+      background: #ffb647;
+      border: 3px solid;
+      border-radius: 60px;
+      box-shadow: 0 6px #19263e;
+      font-size: 26px;
+    }
+    #add:active { transform: translateY(6px); box-shadow: none; }
+  </style>
+</head>
+<body>
+  <!-- HTML：画面に表示するもの -->
+  <main>
+    <h1>Tap Counter</h1>
+    <output id="count">0</output>
+    <button id="add">Tap +1</button>
+    <button id="reset">↺ Reset</button>
+  </main>
+
+  <!-- JavaScript：ボタンを押したときの動き -->
+  <script>
+    let count = 0;
+    const display = document.getElementById("count");
+
+    document.getElementById("add").onclick = function () {
+      count = count + 1;
+      display.textContent = count;
+    };
+
+    document.getElementById("reset").onclick = function () {
+      count = 0;
+      display.textContent = count;
+    };
+  </script>
+</body>
+</html>
